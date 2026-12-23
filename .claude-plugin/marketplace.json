@@ -1,0 +1,16 @@
+{
+  "name": "wondercraft",
+  "description": "Wondercraft plugins for Claude Code.",
+  "owner": {
+    "name": "Wondercraft",
+    "url": "https://www.wondercraft.ai"
+  },
+  "plugins": [
+    {
+      "name": "wondercraft",
+      "source": "./",
+      "description": "Make short product video shots with Wondercraft from Claude Code.",
+      "version": "0.1.0"
+    }
+  ]
+}

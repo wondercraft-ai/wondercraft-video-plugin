@@ -1,0 +1,25 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "wondercraft",
+  "displayName": "Wondercraft",
+  "version": "0.1.0",
+  "description": "Make a short product video from a description or photo. Pick the model and see the price before it starts. Needs a paid Wondercraft plan.",
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Make a five second vertical shot of my product. Ask me for a photo or description first",
+    "Show me which models can make a five second product shot, and what each one costs"
+  ],
+  "author": {
+    "name": "Wondercraft",
+    "url": "https://www.wondercraft.ai"
+  },
+  "homepage": "https://www.wondercraft.ai/mcp",
+  "repository": "https://github.com/wondercraft-ai/wondercraft-video-plugin",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "ads",
+    "mcp",
+    "wondercraft"
+  ]
+}

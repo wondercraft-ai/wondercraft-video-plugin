@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "wondercraft": {
+      "type": "http",
+      "url": "https://mcp.wondercraft.ai/mcp"
+    }
+  }
+}

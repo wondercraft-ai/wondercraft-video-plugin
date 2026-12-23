@@ -11,7 +11,7 @@ Describe a product, see the price and change anything you like. Say yes, and you
 
 *Four frames from one AI-generated clip, made through Wondercraft's API with the lamp brief below. It used 40.272 credits on 20 December 2026.*
 
-**You need a paid Wondercraft plan.** Each clip spends credits from your workspace. Plans: https://www.wondercraft.ai/pricing
+**You need a paid Wondercraft plan.** Each clip spends credits from your workspace. [See the plans](https://www.wondercraft.ai/pricing?utm_source=github&utm_medium=readme&utm_campaign=video_plugin_readme&ref=video_plugin_readme).
 
 ## Claude Code
 

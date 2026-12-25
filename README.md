@@ -30,9 +30,24 @@ agy plugin install https://github.com/wondercraft-ai/wondercraft-video-plugin
 
 Start `agy` and open `/plugin`. Under **Installed**, expand **wondercraft** and choose **Sign in**. If the browser gives you a sign-in code at the end, paste that code into Antigravity. It isn't your API key.
 
+## Codex and other coding agents
+
+```sh
+npx skills add wondercraft-ai/wondercraft-video-plugin
+```
+
+This adds the skill to the agents you choose. The connection is a second step. In Codex:
+
+```sh
+codex mcp add wondercraft --url https://mcp.wondercraft.ai/mcp
+codex mcp login wondercraft
+```
+
+If the first command already opened your browser, skip the second one. For another app, follow [the setup guide](https://docs.wondercraft.ai/mcp-server). Then ask for a product video in your own words. If the connection is missing, the skill tells you what to do.
+
 ## Connect your workspace
 
-Both open a Wondercraft page in your browser. It asks for an API key from Studio, under **Workspace Settings > API keys**. Paste it on that page only, never into the chat or a file. The connection can spend your workspace's credits until you delete that key.
+Signing in opens a Wondercraft page in your browser. It asks for an API key from Studio, under **Workspace Settings > API keys**. Paste it on that page only, never into the chat or a file. The connection can spend your workspace's credits until you delete that key.
 
 ## Make a shot
 
@@ -94,7 +109,7 @@ If something fails before you get a job ID, don't run it again straight away. Wa
 
 A connection to `https://mcp.wondercraft.ai/mcp`, one skill, one command for Claude Code and, for Antigravity, a short set of spending rules. The plugin runs no scripts on your computer. If your photo is on your computer, your assistant may upload it with a single `curl` command.
 
-The plugin doesn't collect anything itself. Your prompts and images go to Wondercraft to make the clip: [privacy policy](https://support.wondercraft.ai/articles/5545874471-privacy-policy).
+The plugin doesn't collect anything itself. Your prompts and images go to Wondercraft to make the clip: [privacy policy](https://www.wondercraft.ai/privacy).
 
 ## Help
 

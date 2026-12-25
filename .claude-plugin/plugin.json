@@ -1,6 +1,6 @@
 {
   "name": "wondercraft",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Make short product video shots with Wondercraft from Claude Code. Pick the model, see the price, say yes, get the clip.",
   "author": {
     "name": "Wondercraft",
@@ -16,5 +16,5 @@
     "wondercraft"
   ],
   "icon": ".claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://support.wondercraft.ai/articles/5545874471-privacy-policy"
+  "privacyPolicyUrl": "https://www.wondercraft.ai/privacy"
 }

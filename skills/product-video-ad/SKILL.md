@@ -7,6 +7,19 @@ description: Make a short product video shot for a paid social ad with Wondercra
 
 Uses the `wondercraft` MCP server. Stills and clips spend credits from the user's Wondercraft workspace.
 
+## Connect first
+
+If you have `list_video_models` and `generate_video` from the `wondercraft` server, skip this section.
+
+If you don't, only this skill was installed and the connection to Wondercraft is missing. Nothing can be made or charged yet. Tell the user that in one line. Don't call another video service or make a stand-in clip instead. Then:
+
+1. Say what they need: a paid Wondercraft plan with API access (https://www.wondercraft.ai/pricing) and an API key from Studio, under Workspace Settings, API keys. The key goes on Wondercraft's page in the browser. They must never paste it into the chat, and you must never ask for it. If they paste it anyway, don't use or repeat it. Ask them to delete that key in Studio and make a new one.
+2. Give them the steps for the app you are running in. Offer to run the first command yourself, and wait for a yes, because it changes their settings.
+   * **Claude Code:** `claude mcp add --transport http --scope user wondercraft https://mcp.wondercraft.ai/mcp`. Then restart Claude Code, run `/mcp`, choose wondercraft and authenticate.
+   * **Codex:** `codex mcp add wondercraft --url https://mcp.wondercraft.ai/mcp`, then `codex mcp login wondercraft` if the browser didn't open by itself. Then start a new session.
+   * **Any other app:** the steps are at https://docs.wondercraft.ai/mcp-server. The server address is `https://mcp.wondercraft.ai/mcp`. That page also shows ways that put the key in a command or a settings file. Use the browser sign-in if the app has it. If it doesn't, the user puts the key in that file themselves. Don't ask for the key and don't write it for them.
+3. Keep their brief and offer to save it as a short text file, because they have to restart. Once the tools are there, go on with step 1 under "Steps".
+
 ## Defaults
 
 Unless the user asks for something else: 5 seconds, 720p, 9:16. For a text description or a photo, use `gemini-omni-flash` if `list_video_models` offers it with those settings. Otherwise pick a listed model that supports them and say which one. If the user asks why this default when another model is cheaper, say it is the one the example clip was made with, and offer the cheaper one.

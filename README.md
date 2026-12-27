@@ -93,7 +93,7 @@ You can also ask for all of it up front:
 * **Edit the clip.** Say "keep it, but make it evening". Some models can edit a finished clip, though other details may shift a little.
 * **Make another take.** Say "try again", or ask for another model, length or shape.
 
-Each one is a new charge, so you see a new price first. Your first clip stays in your Library.
+Each one is a new charge, so you see a new price first, unless you have told the assistant to approve all spending. Your first clip stays in your Library.
 
 The plugin doesn't join shots, add captions or put a voice over the clip yet. You can do that in [Studio](https://www.wondercraft.ai/studio).
 

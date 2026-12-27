@@ -1,6 +1,6 @@
 {
   "name": "wondercraft",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Make short product video shots with Wondercraft from Claude Code. Pick the model, see the price, say yes, get the clip.",
   "author": {
     "name": "Wondercraft",

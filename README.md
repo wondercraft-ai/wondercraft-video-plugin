@@ -43,7 +43,15 @@ codex mcp add wondercraft --url https://mcp.wondercraft.ai/mcp
 codex mcp login wondercraft
 ```
 
-If the first command already opened your browser, skip the second one. For another app, follow [the setup guide](https://docs.wondercraft.ai/mcp-server). Then ask for a product video in your own words. If the connection is missing, the skill tells you what to do.
+If the first command already opened your browser, skip the second one. For another app, follow [the setup guide](https://docs.wondercraft.ai/mcp-server). If the connection is missing, the skill tells you what to do.
+
+Then paste this into your agent, or describe your own product:
+
+```text
+Make a 5 second vertical product video of a stoneware mug on a marble counter in soft morning light. Show me the price before you start anything.
+```
+
+The skill is also listed on [skills.sh](https://www.skills.sh/wondercraft-ai/wondercraft-video-plugin/product-video-ad).
 
 ## Connect your workspace
 

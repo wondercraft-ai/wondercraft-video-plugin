@@ -36,6 +36,8 @@ Unless the user asks for something else: 5 seconds, 720p, 9:16. For a text descr
 
 If the user names a model, a length, a shape or a quality, use it. If the model does not support a setting, say so and offer the closest one it does support.
 
+Label each video price as an estimate, not a fixed total. Say that the final charge can vary with the length of the finished clip.
+
 If the user only asks what something would cost, work it out from the lists (`credits_per_second` times the seconds, or the price of a picture). Do not call a `generate_` tool for that.
 
 If the user asks what they have spent, add up the prices they said yes to in this conversation and say it is an estimate. There is no tool that reads their balance.
@@ -51,12 +53,12 @@ If the user has a product but no scene, suggest one shot for it. If they have ne
    * Photo on the user's device: call `create_upload_link`, show the link, then call `get_upload` until it returns an `image_id`.
    * The photo becomes the first picture of the clip. If the user wants a setting that isn't in it, such as a marble counter, tell them, and offer to make a still of the product in that setting first (see "A still picture first").
    * Text only: if it is a real product and there is no photo, ask for one once. Without one, carry on. The clip will show an invented version of the product, so say that.
-2. **Pick a model.** Call `list_video_models`. Check that it supports the mode (text, or a start frame), duration, resolution and aspect ratio you need. Keep the list, because you need it if the user asks about other models.
+2. **Pick a model.** Call `list_video_models`. Apply the defaults above first: for a text or photo request with no model or quality specified, use `gemini-omni-flash` at 720p if it supports the shot. Check that it supports the mode (text, or a start frame), duration, resolution and aspect ratio you need. Keep the list, because you need it if the user asks about other models.
 3. **Get the price.** If the user, or the command you are running, asked to see the price first, work it out from the list (`credits_per_second` times the seconds; for a change to a finished clip, count the seconds as in "After the clip") and go to step 4. Do not call `generate_video` before the yes, because it starts the clip at once for a user who has approved all spending before. A request to see the price first holds for every later start in this conversation too. Otherwise call `generate_video` once, without `approved`. Pass `prompt`, `model_id`, `duration`, `resolution`, `aspect_ratio`, and `start_frame_image_id` if there is a photo. Then look at what comes back:
    * `approval_needed`: nothing has started. Go to step 4.
    * `job_id`: the job has started, because this user has already approved all spending. Skip to step 6. Do not call `generate_video` again. They haven't seen what was started, so when you deliver the clip, also give the prompt, the settings and the price worked out from the list.
    * An error or a timeout: go to "If something goes wrong".
-4. **Ask.** Show the prompt, model, length, resolution, shape and price. Then say in one line that they can say yes, change any of it, compare models, or see a still picture first. Wait. Only a clear yes to that price starts anything. For any other answer, go to "If the user doesn't say yes".
+4. **Ask.** Show the prompt, model, length, resolution, shape and estimated credits. Explain that the final charge can vary with the length of the finished clip. Then say in one line that they can say yes, change any of it, compare models, or see a still picture first. Wait. Only a clear yes to that price starts anything. For any other answer, go to "If the user doesn't say yes".
 5. **Start once.** Call `generate_video` with exactly what you showed the user (the arguments from step 3) and `approved` set to true. Keep the `job_id`.
 6. **Wait.** Call `get_video_job` with that `job_id` and `wait_seconds` 25 until the status is succeeded or failed. This is free and can take a few minutes. If a check times out, check the same `job_id` again. A job cannot be stopped once it has started.
 7. **Deliver.** Give the user the clip link. It works for 24 hours and anyone who has it can open the clip, so suggest downloading it. If you download it for them, let the command follow redirects (`curl -L`), or the file arrives empty. The finished clip is also in their Library in Studio: https://www.wondercraft.ai/studio. Keep the `video_id`. Then offer the choices in "After the clip" in one or two lines.

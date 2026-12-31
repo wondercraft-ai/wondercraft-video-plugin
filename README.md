@@ -36,22 +36,29 @@ Start `agy` and open `/plugin`. Under **Installed**, expand **wondercraft** and 
 npx skills add wondercraft-ai/wondercraft-video-plugin
 ```
 
-This adds the skill to the agents you choose. The connection is a second step. In Codex:
+Choose **Project** to install the skill in the current folder. You can skip the optional `find-skills` install.
+
+For **Codex**, run this in your terminal:
 
 ```sh
 codex mcp add wondercraft --url https://mcp.wondercraft.ai/mcp
-codex mcp login wondercraft
 ```
 
-If the first command already opened your browser, skip the second one. For another app, follow [the setup guide](https://docs.wondercraft.ai/mcp-server). If the connection is missing, the skill tells you what to do.
+Sign in through your browser. If Codex prints a link, open it. If it doesn't offer to sign you in, run `codex mcp login wondercraft`.
 
-Then paste this into your agent, or describe your own product:
+Start a new Codex chat in the same folder. Paste this into **the chat**, not your terminal. The first line tells Codex to load the skill.
 
 ```text
-Make a 5 second vertical product video of a stoneware mug on a marble counter in soft morning light. Show me the price before you start anything.
+$product-video-ad
+Make a 5 second vertical
+product video of a
+stoneware mug on a marble
+counter in soft morning light.
+Show me the price before
+you start anything.
 ```
 
-The skill is also listed on [skills.sh](https://www.skills.sh/wondercraft-ai/wondercraft-video-plugin/product-video-ad).
+For **other agents**, follow the [setup guide](https://docs.wondercraft.ai/mcp-server) and try the same request without the first line. You can also find the skill on [skills.sh](https://www.skills.sh/wondercraft-ai/wondercraft-video-plugin/product-video-ad).
 
 ## Connect your workspace
 

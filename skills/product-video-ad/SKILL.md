@@ -19,16 +19,27 @@ The user sees the price, says yes and gets a link to the clip. It needs a paid W
 
 ## Connect first
 
-If you have `list_video_models` and `generate_video` from the `wondercraft` server, skip this section.
+Never ask for, read, save or repeat a key or sign-in code. If a key appears in chat, stop and don't use it. Tell the user to delete it in Studio and reconnect. Don't ask for logs, settings files or screenshots.
 
-If you don't, only this skill was installed and the connection to Wondercraft is missing. Nothing can be made or charged yet. Tell the user that in one line. Don't call another video service or make a stand-in clip instead. Then:
+Look for `list_video_models` and `generate_video` from Wondercraft, including deferred tools and plugin prefixes. If both are available and no sign-in error was reported, follow the steps below. Never test a connection with a generation.
 
-1. Say what they need: a paid Wondercraft plan with API access (https://www.wondercraft.ai/pricing) and an API key from Studio, under Workspace Settings, API keys. The key goes on Wondercraft's page in the browser. They must never paste it into the chat, and you must never ask for it. If they paste it anyway, don't use or repeat it. Ask them to delete that key in Studio and make a new one.
-2. Give them the steps for the app you are running in. Offer to run the first command yourself, and wait for a yes, because it changes their settings.
-   * **Claude Code:** `claude mcp add --transport http --scope user wondercraft https://mcp.wondercraft.ai/mcp`. Then restart Claude Code, run `/mcp`, choose wondercraft and authenticate.
-   * **Codex:** `codex mcp add wondercraft --url https://mcp.wondercraft.ai/mcp`, then `codex mcp login wondercraft` if the browser didn't open by itself. Then start a new session.
-   * **Any other app:** the steps are at https://docs.wondercraft.ai/mcp-server. The server address is `https://mcp.wondercraft.ai/mcp`. That page also shows ways that put the key in a command or a settings file. Use the browser sign-in if the app has it. If it doesn't, the user puts the key in that file themselves. Don't ask for the key and don't write it for them.
-3. Keep their brief and offer to save it as a short text file, because they have to restart. Once the tools are there, go on with step 1 under "Steps".
+If tools are missing or a lookup asks for authentication, pause. Don't switch services, make a stand-in clip or assume the server is missing. Give just the next step for this app. Have the user check for `https://mcp.wondercraft.ai/mcp` under any name and report only the status. Don't run setup commands or change settings for them.
+
+* **Claude Code:** Open `/mcp` and select `plugin:wondercraft:wondercraft` or the existing Wondercraft entry. If **disabled**, choose **Enable** only if intended. For **needs sign-in**, choose **Authenticate**. If absent, check `/plugin` for a disabled plugin and restart Claude Code if they choose to enable it. An installed plugin includes the server.
+* **Antigravity CLI:** Open `/plugin`, expand **wondercraft** under **Installed** and check whether it is enabled. Choose **Sign in** if needed. The plugin includes the server. A browser code goes only into Antigravity's sign-in prompt.
+* **Codex:** Check `codex mcp list`. If **disabled**, enable the existing entry in Codex settings if intended. If **Not logged in**, use `codex mcp login wondercraft` for the default name. For a different name, use the app’s login control or have the user type the name safely. Never build a shell command from a returned name. Start a new chat in the same folder after sign-in.
+
+Never add a second server. If connected but tools are missing, have the user start a fresh session and check tool permissions. If unsure or blocked by policy, stop and ask the user to check with their admin.
+
+Only if the user confirms **no plugin and no server** for `https://mcp.wondercraft.ai/mcp` under any name, and the name `wondercraft` is unused, give the matching setup:
+
+* Claude Code with just the skill: `claude mcp add --transport http --scope user wondercraft https://mcp.wondercraft.ai/mcp`, then restart and use `/mcp` as above.
+* Codex: `codex mcp add wondercraft --url https://mcp.wondercraft.ai/mcp`. Follow the browser prompt or printed link. Use the login command only if sign-in didn't start.
+* Other apps: https://docs.wondercraft.ai/mcp-server. Prefer browser sign-in.
+
+For browser sign-in, they need a paid plan with API access (https://www.wondercraft.ai/pricing). Check the app name. If offered sign-in on `www.wondercraft.ai`, the owner or admin signs in, picks the workspace to charge and presses **Connect**. If asked for a key instead, they enter their Studio key (Workspace Settings > API keys) directly on the connection page at `mcp.wondercraft.ai` or `www.wondercraft.ai`, never in chat.
+
+Signing in is not permission to spend. For a new request, give a short brief to copy before a restart, without private links. Include “Show me the price first.” If a paid job might already have started, don't resubmit it after reconnecting. Check the original job ID or follow “If something goes wrong”.
 
 ## Defaults
 
@@ -40,7 +51,7 @@ Label each video price as an estimate, not a fixed total. Say that the final cha
 
 If the user only asks what something would cost, work it out from the lists (`credits_per_second` times the seconds, or the price of a picture). Do not call a `generate_` tool for that.
 
-If the user asks what they have spent, add up the prices they said yes to in this conversation and say it is an estimate. There is no tool that reads their balance.
+If the user asks what they have spent, add up the prices they said yes to in this conversation and say it is an estimate. A remaining balance is not a record of charges.
 
 If the user has a product but no scene, suggest one shot for it. If they have neither, ask what the product is, and offer this one as a sample:
 

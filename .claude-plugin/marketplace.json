@@ -10,7 +10,7 @@
       "name": "wondercraft",
       "source": "./",
       "description": "Make short product video shots with Wondercraft from Claude Code.",
-      "version": "0.1.4"
+      "version": "0.1.5"
     }
   ]
 }

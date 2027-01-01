@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "wondercraft",
   "displayName": "Wondercraft",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Make a short product video from a description or photo. Pick the model and see the price before it starts. Needs a paid Wondercraft plan.",
   "logo": "assets/icon.png",
   "suggestedPrompts": [
